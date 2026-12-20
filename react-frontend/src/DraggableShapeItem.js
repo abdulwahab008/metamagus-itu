@@ -28,13 +28,12 @@ const DraggableShapeItem = ({ shape }) => {
   return (
     <div
       ref={drag}
-      style={{
-        opacity: isDragging ? 0.5 : 1,
-        cursor: 'move',
-        padding: '8px',
-      }}
+      className="shape-chip"
+      title={`Drag ${shape} onto the canvas`}
+      style={{ opacity: isDragging ? 0.5 : 1 }}
     >
-      <FontAwesomeIcon icon={shapeIcons[shape] || faCube} size="2x" />
+      <FontAwesomeIcon icon={shapeIcons[shape] || faCube} size="lg" />
+      <span className="shape-chip-label">{shape}</span>
     </div>
   );
 };

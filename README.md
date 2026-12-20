@@ -25,6 +25,7 @@ metamagus-itu/
 | **Structure Modeling: forward prediction** | Choose a geometry (Bar, Cylinder, Circular, Circular Ring, Other), enter its size in nm, choose the material (Resonator: Plasmonic / Gain / Dielectric with **n, k, λ**, or Substrate), then **Predict Transmission Model**. The result is a 3D plot of the transmission spectrum. |
 | **Absorption from a geometry image** | Upload a top-view image of a unit cell. The backend turns it into a 100×100 array, runs the autoencoder, smooths the result (Savitzky–Golay) and returns a **3D absorption spectrum**. |
 | **Structure Design: inverse design** | Upload a 2×8 CSV of the target response (orientation angle + intensity). The app first plots the **target amplitude and the polar phase**, then **predict inverse model** returns the structure dimensions (**Length, Width, Height, Period**) together with a histogram of the prediction. |
+| **Navbar** | Branded header (logo, MetaMagus name), pill-style main tabs with a highlighted active tab, option rows for each step, styled inputs and file pickers, gradient action buttons, and labelled shape cards. |
 | **Parameter panel** | The resizable left panel always shows the active tab, material and every value entered. |
 | **Terminal** | A resizable VS Code-style terminal panel. In Electron, commands run on the local machine. |
 | **Desktop app** | `electron/main.js` adds the MetaMagus window, a native menu (File / Edit / View / Window / Design) and folder/file open dialogs. |
@@ -89,5 +90,5 @@ npm run start-react  # http://localhost:3000
 
 ## Known issues
 - **`/api/terminal`:** uses `subprocess` without importing it, so this route fails in the browser version. In Electron the terminal uses IPC instead.
-- **Shape icons:** they can only be dragged; clicking one does nothing. Octahedron, dodecahedron, tetrahedron and icosahedron share the same cube icon.
+- **Shape icons:** they can only be dragged; clicking one does nothing.
 - **No behavior yet:** the View tab, Operating Wavelength, and the Phase / Amplitude buttons.

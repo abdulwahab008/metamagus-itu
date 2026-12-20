@@ -282,6 +282,13 @@ const handlePredictInverse = async (uploadedFile) => {
   return (
     <div className="advanced-navbar">
     <div className="main-tabs">
+      <div className="brand">
+        <img src={`${process.env.PUBLIC_URL}/META.ico`} alt="" className="brand-logo" />
+        <div className="brand-text">
+          <span className="brand-name">MetaMagus</span>
+          <span className="brand-tagline">Metasurface Design Studio</span>
+        </div>
+      </div>
       <button 
         onClick={() => handleMainTabClick('structureModeling')}
         className={activeMainTab === 'structureModeling' ? 'active' : ''}
@@ -307,7 +314,7 @@ const handlePredictInverse = async (uploadedFile) => {
         <FontAwesomeIcon icon={faRuler} />&nbsp;&nbsp;Result
       </button>
       <button onClick={() => handleMainTabClick('view')}><FontAwesomeIcon icon={faEye} />&nbsp;&nbsp;View</button>
-      <button onClick={onTerminalToggle}><FontAwesomeIcon icon={faTerminal} />&nbsp;&nbsp;Terminal</button>
+      <button className="terminal-toggle" onClick={onTerminalToggle}><FontAwesomeIcon icon={faTerminal} />&nbsp;&nbsp;Terminal</button>
     </div>
 
       {activeMainTab === 'structureModeling' && (
