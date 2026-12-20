@@ -97,7 +97,13 @@ const ThreeJSViewer = ({ shapeType, width, height, depth }) => {
         geometry = new THREE.BoxGeometry(width, height, depth);
     }
 
-    const material = new THREE.MeshBasicMaterial({ color: 0x0077ff, wireframe: false });
+    // Lit material so faces shade differently and the shape reads as 3D
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x0077ff,
+      metalness: 0.25,
+      roughness: 0.45,
+      side: THREE.DoubleSide, // ring and plane are single-sided surfaces
+    });
     return new THREE.Mesh(geometry, material);
   };
 
@@ -126,6 +132,16 @@ const ThreeJSViewer = ({ shapeType, width, height, depth }) => {
     controls.screenSpacePanning = true;
     controls.minDistance = 2;
     controls.maxDistance = 20;
+
+    // Lighting: soft fill from all sides plus key and rim lights for shading
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 0.9));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x88aaff, 0.6);
+    rimLight.position.set(-6, -4, -5);
+    scene.add(rimLight);
 
     const shape = createShape(shapeType, validDimensions);
     shape.position.set(shapePosition.x, shapePosition.y, shapePosition.z);

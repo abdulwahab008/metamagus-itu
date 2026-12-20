@@ -75,7 +75,11 @@ const ContentArea = ({ content, onShapeDrop }) => {
                 return (
                   <div>
                     <img src={`data:image/png;base64,${content.plot_url}`} alt="CSV graph" />
-                    <img src={`data:image/png;base64,${content.polar_plot_url}`} alt="Polar Plot" />      
+                    {/* /csv_graph draws amplitude and polar phase in one image (plot_url);
+                        only show a separate polar image if the backend sends one */}
+                    {content.polar_plot_url && (
+                      <img src={`data:image/png;base64,${content.polar_plot_url}`} alt="Polar Plot" />
+                    )}
                   </div>
                 );
               case 'shape':

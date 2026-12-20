@@ -21,7 +21,7 @@ metamagus-itu/
 
 | Area | What it does |
 |---|---|
-| **Simulation Modeling: 3D shapes** | Enter width / length / height, then drag a shape (cube, sphere, cylinder, torus, cone, octahedron, dodecahedron, tetrahedron, icosahedron) onto the canvas. It is drawn with Three.js in **four views at once** (Simple, XY, YZ, Perspective). Each view can be opened full screen, rotated/zoomed with the mouse, and the shape can be moved with the arrow controls. |
+| **Simulation Modeling: 3D shapes** | Enter width / length / height, then drag a shape (cube, sphere, cylinder, torus, cone, octahedron, dodecahedron, tetrahedron, icosahedron) onto the canvas. It is drawn with Three.js, with lighting and shading, in **four views at once** (Simple, XY, YZ, Perspective). Each view can be opened full screen, rotated/zoomed with the mouse, and the shape can be moved with the arrow controls. |
 | **Structure Modeling: forward prediction** | Choose a geometry (Bar, Cylinder, Circular, Circular Ring, Other), enter its size in nm, choose the material (Resonator: Plasmonic / Gain / Dielectric with **n, k, λ**, or Substrate), then **Predict Transmission Model**. The result is a 3D plot of the transmission spectrum. |
 | **Absorption from a geometry image** | Upload a top-view image of a unit cell. The backend turns it into a 100×100 array, runs the autoencoder, smooths the result (Savitzky–Golay) and returns a **3D absorption spectrum**. |
 | **Structure Design: inverse design** | Upload a 2×8 CSV of the target response (orientation angle + intensity). The app first plots the **target amplitude and the polar phase**, then **predict inverse model** returns the structure dimensions (**Length, Width, Height, Period**) together with a histogram of the prediction. |
@@ -88,8 +88,6 @@ npm run start-react  # http://localhost:3000
 `npm start` runs React and Electron together. Note that the script waits for `http://localhost:4000` while React serves on port 3000, so either start React with `PORT=4000` or change the `wait-on` URL in `package.json`.
 
 ## Known issues
-- **CSV target graphs:** the frontend also renders `polar_plot_url`, but `/csv_graph` only returns `plot_url` (both plots are in one image), so a broken "Polar Plot" image appears under the graphs.
 - **`/api/terminal`:** uses `subprocess` without importing it, so this route fails in the browser version. In Electron the terminal uses IPC instead.
 - **Shape icons:** they can only be dragged; clicking one does nothing. Octahedron, dodecahedron, tetrahedron and icosahedron share the same cube icon.
-- **3D viewer:** shapes use `MeshBasicMaterial` (no lighting), so they look flat; `MeshStandardMaterial` plus a light would show depth.
 - **No behavior yet:** the View tab, Operating Wavelength, and the Phase / Amplitude buttons.
